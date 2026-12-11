@@ -264,7 +264,7 @@ non-MSVC toolchains; keep new core code warning-clean.
   under the selected prefix. Keep install rules aligned with the modular target layout and verify
   them in a disposable prefix before publishing build changes.
 - GUI persistence belongs in `src/ui/save.cpp`, not the C23 core. Saves are
-  generic JSON at `~/.ewanc26/smolinvaders/save/run.json`; explicit seeds take
+  generic JSON at `~/.local/state/ewanc26/smolinvaders/save/run.json`; explicit seeds take
   precedence, shop input must persist while paused, and smoke tests must never
   touch the user's save. Write through a temporary JSON and atomically replace
   the destination so interrupted writes cannot corrupt the last run. Keep a
