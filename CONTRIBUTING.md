@@ -21,7 +21,7 @@ The test suite runs headlessly: `gui-smoke` uses SDL's dummy video driver, so no
 - The movement signal records **accepted input only**: an edge-blocked move must not let the neural policy anticipate a move that did not happen. Keep that honesty rule for any new sensor.
 - The neural policy is fixed weights that react but do not train online; don't add online learning without a design discussion first.
 - The simulation core (`space_invaders_core`) stays SDL-free and reusable from any C23/C++23 front end; keep UI code out of it.
-- Save handling rules: versioned generic JSON at `~/.ewanc26/smolinvaders/save/run.json`, atomic writes, shop decisions saved while the shop is open.
+- Save handling rules: versioned generic JSON at `~/.local/state/ewanc26/smolinvaders/save/run.json`, atomic writes, shop decisions saved while the shop is open.
 
 ## Before opening a PR
 
