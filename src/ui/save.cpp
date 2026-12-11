@@ -8,10 +8,40 @@
 
 namespace {
 constexpr long long SAVE_FORMAT = 1;
+// The XDG state folder: $XDG_STATE_HOME/ewanc26/smolinvaders when that is an
+// absolute path, else ~/.local/state/ewanc26/smolinvaders.
+std::filesystem::path state_root() {
+  const char *home_env = std::getenv("HOME");
+  const std::filesystem::path home = home_env ? home_env : ".";
+  const char *xdg = std::getenv("XDG_STATE_HOME");
+  const std::filesystem::path base =
+      (xdg && xdg[0] == '/') ? std::filesystem::path(xdg) : home / ".local" / "state";
+  return base / "ewanc26" / "smolinvaders";
+}
+
+// An existing ~/.ewanc26/smolinvaders is moved to the new folder once. Nothing
+// is overwritten, and a failed move leaves the old folder where it was.
+void adopt_legacy_state(const std::filesystem::path &target) {
+  const char *home_env = std::getenv("HOME");
+  const std::filesystem::path home = home_env ? home_env : ".";
+  const std::filesystem::path legacy = home / ".ewanc26" / "smolinvaders";
+  std::error_code ec;
+  if (std::filesystem::exists(target, ec) || !std::filesystem::is_directory(legacy, ec)) return;
+  std::filesystem::create_directories(target.parent_path(), ec);
+  std::filesystem::rename(legacy, target, ec);
+  if (ec) {
+    ec.clear();
+    std::filesystem::copy(legacy, target, std::filesystem::copy_options::recursive, ec);
+    if (ec) return;
+    std::filesystem::remove_all(legacy, ec);
+  }
+  std::filesystem::remove(legacy.parent_path(), ec);  // only if now empty
+}
+
 std::filesystem::path save_file() {
-  const char *home = std::getenv("HOME");
-  return (home ? std::filesystem::path(home) : std::filesystem::path(".")) /
-         ".ewanc26/smolinvaders/save/run.json";
+  const std::filesystem::path root = state_root();
+  adopt_legacy_state(root);
+  return root / "save" / "run.json";
 }
 
 bool number(const std::string &json, const char *key, long long &out) {
