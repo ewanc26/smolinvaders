@@ -1,4 +1,5 @@
 #include "space_invaders/gui.h"
+#include "space_invaders/support_notice.h"
 #include <cstdio>
 void gui_shop(const Gui *gui, const Game *g);
 
@@ -46,6 +47,7 @@ static void hud(const Gui *gui, const Game *g) {
 
 void gui_overlay(const Gui *gui, const Game *g) {
   hud(gui, g);
+  support_notice_draw(gui);
   if (gui->seed_entry) {
     gui_box(gui, 270, 220, 420, 170, {22, 30, 56, 255});
     gui_text(gui, "NEW SEEDED RUN", 380, 245, gold);

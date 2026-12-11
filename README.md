@@ -245,6 +245,14 @@ headless verification command.
 
 GitHub Actions repeats the Release build, headless suite, and install smoke
 check on every push and pull request.
+## Support
+
+If you enjoy Smol Invaders, you can help keep it going:
+
+- Ko-fi: https://ko-fi.com/ewancroft
+- GitHub Sponsors: https://github.com/sponsors/ewanc26
+- Liberapay: https://liberapay.com/ewanc26/
+
 ## Licence
 
 See [LICENSE](LICENSE) for the licence terms.

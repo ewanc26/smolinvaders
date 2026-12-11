@@ -1,4 +1,5 @@
 #include "space_invaders/gui.h"
+#include "space_invaders/support_notice.h"
 #include "space_invaders/save.h"
 #include <cerrno>
 #include <cstdio>
@@ -32,6 +33,7 @@ int main(int argc, char **argv) {
     gui_close(&gui);
     return 1;
   }
+  if (!smoke) support_notice_begin(&gui);
   Game game;
   game_init_seed(&game, seed);
   const bool resumed = !smoke && !seed_arg && game_load(&game);
@@ -64,6 +66,7 @@ int main(int argc, char **argv) {
       if (!smoke) game_save(&game);
       last = now;
     }
+    support_notice_frame(&gui);
     gui_render(&gui, &game);
     SDL_Delay(smoke ? 0 : 8);
   }
