@@ -16,6 +16,8 @@ struct Gui {
   char seed_text[11]{};
   int seed_length{};
   uint32_t seed{};
+  bool support_card{};
+  int support_frames{};
 };
 
 bool gui_open(Gui *);

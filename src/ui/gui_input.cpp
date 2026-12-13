@@ -1,4 +1,5 @@
 #include "space_invaders/gui.h"
+#include "space_invaders/support_notice.h"
 #include <cerrno>
 #include <cstdlib>
 #include <cstring>
@@ -68,6 +69,8 @@ bool gui_input(Gui *gui, Game *g) {
       case SDLK_RIGHT: gui->right = !g->paused; break;
       case SDLK_SPACE: gui->fire = !g->paused; break;
       case SDLK_p: game_toggle_pause(g); break;
+      case SDLK_d: support_notice_dismiss(gui); break;
+      case SDLK_o: support_notice_opt_out(gui); break;
       case SDLK_x: game_use_emp(g); break;
       case SDLK_LSHIFT:
         game_dash(g, gui->right ? 1 : gui->left ? -1 :

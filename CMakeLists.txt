@@ -48,6 +48,7 @@ add_executable(space-invaders
   src/ui/gui_overlay.cpp
   src/ui/gui_shop.cpp
   src/ui/save.cpp
+  src/ui/support_notice.cpp
   src/ui/main.cpp
   )
 target_link_libraries(space-invaders PRIVATE space_invaders_core PkgConfig::SDL2 PkgConfig::SDL2_TTF)
@@ -76,7 +77,7 @@ endforeach()
 add_test(NAME gui-smoke COMMAND ${CMAKE_COMMAND} -E env SDL_VIDEODRIVER=dummy
   $<TARGET_FILE:space-invaders> --smoke 42)
 set_tests_properties(gui-smoke PROPERTIES TIMEOUT 15)
-add_executable(input-test test/input_test.cpp src/ui/gui_input.cpp)
+add_executable(input-test test/input_test.cpp src/ui/gui_input.cpp src/ui/support_notice.cpp src/ui/gui_draw.cpp)
 target_compile_options(input-test PRIVATE ${TEST_ASSERT_FLAG})
 target_link_libraries(input-test PRIVATE space_invaders_core PkgConfig::SDL2 PkgConfig::SDL2_TTF)
 add_test(NAME input COMMAND ${CMAKE_COMMAND} -E env SDL_VIDEODRIVER=dummy
@@ -86,3 +87,7 @@ add_executable(save-test test/save_test.cpp src/ui/save.cpp)
 target_compile_options(save-test PRIVATE ${TEST_ASSERT_FLAG})
 target_link_libraries(save-test PRIVATE space_invaders_core)
 add_test(NAME save COMMAND save-test)
+add_executable(support-notice-test test/support_notice_test.cpp src/ui/support_notice.cpp src/ui/gui_draw.cpp)
+target_compile_options(support-notice-test PRIVATE ${TEST_ASSERT_FLAG})
+target_link_libraries(support-notice-test PRIVATE space_invaders_core PkgConfig::SDL2 PkgConfig::SDL2_TTF)
+add_test(NAME support_notice COMMAND support-notice-test)
